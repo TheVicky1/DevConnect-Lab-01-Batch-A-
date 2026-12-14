@@ -70,7 +70,10 @@ Completed **Developer** and **Project** modules for the DevConnect API using Spr
 - **Project (`CreateProjectRequestDTO` / `UpdateProjectRequestDTO` / `PatchProjectRequestDTO`):** `projectTitle`, `description`, `techStack` (`List<String>`), `ownerId` (`Long`), `githubUrl`, `members` (`List<{ developerId, role }>`).
 - **Project (`ProjectResponseDTO`):** `projectId`, `projectTitle`, `description`, `techStack`, `owner`, `members`, `githubUrl`, `createdAt`.
 
-## Verification & Status
-- Verified full project compilation (`./mvnw compile` / `mvnw.cmd compile` passed for all 33 source files).
-- Postman collection included at `DevConnect_Lab01_Postman_Collection.json` covering all Developer and Project endpoints.
-- **Note:** End-to-end runtime verification against a local PostgreSQL instance (`devconnecta`) should be run after setting `DB_PASSWORD` locally.
+## Verification Performed
+- Compiled and ran against local PostgreSQL 17 (`devconnecta`) with `./mvnw spring-boot:run`.
+- Verified `POST`, `GET` (all, by ID, unknown ID `404`), `PUT`, and `PATCH` (confirming untouched fields remain unchanged) for both `Developer` and `Project`.
+- Verified duplicate email/phone (`409 Conflict`), duplicate project title per owner (`409 Conflict`), and unknown owner/developer ID (`404 Not Found`).
+- Verified case-insensitive skill search (matching and non-matching) for both modules, and `GET /api/v1/projects/developers/{id}` for both owners and members.
+- Verified data persistence in PostgreSQL across an application restart.
+- Postman collection included at `DevConnect_Lab01_Postman_Collection.json`.

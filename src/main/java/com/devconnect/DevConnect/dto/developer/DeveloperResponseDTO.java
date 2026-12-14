@@ -1,6 +1,7 @@
 package com.devconnect.DevConnect.dto.developer;
 
 import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.model.Project;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -10,13 +11,15 @@ public class DeveloperResponseDTO {
 
     private Long id;
     private String name;
+    private String phoneNumber;
     private String email;
     private String bio;
     private Double yearsOfExperience;
     private String githubUrl;
     private String linkedinUrl;
-    private List<String> skills;    // Flattened from Set<Skill> — client gets names only
+    private List<String> skills;    // Flattened from List<Skill> — client gets names only
     private int activeProjectCount; // Computed field — not a column in the developer table
+    private List<Long> ownedProjectIds;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -26,6 +29,7 @@ public class DeveloperResponseDTO {
         DeveloperResponseDTO response = new DeveloperResponseDTO();
         response.id = developer.getDeveloperId();
         response.name = developer.getName();
+        response.phoneNumber = developer.getPhoneNumber();
         response.email = developer.getEmail();
         response.bio = developer.getBio();
         response.yearsOfExperience = developer.getYearsOfExperience();
@@ -46,6 +50,11 @@ public class DeveloperResponseDTO {
         }
 
         response.activeProjectCount = developer.getActiveProjectCount();
+        response.ownedProjectIds = developer.getProjectsOwned() == null
+                ? List.of()
+                : developer.getProjectsOwned().stream()
+                .map(Project::getProjectId)
+                .toList();
 
         response.createdAt = developer.getCreatedAt();
         response.updatedAt = developer.getUpdatedAt();
@@ -67,6 +76,14 @@ public class DeveloperResponseDTO {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     public String getEmail() {
@@ -123,6 +140,14 @@ public class DeveloperResponseDTO {
 
     public void setActiveProjectCount(int activeProjectCount) {
         this.activeProjectCount = activeProjectCount;
+    }
+
+    public List<Long> getOwnedProjectIds() {
+        return ownedProjectIds;
+    }
+
+    public void setOwnedProjectIds(List<Long> ownedProjectIds) {
+        this.ownedProjectIds = ownedProjectIds;
     }
 
     public LocalDateTime getCreatedAt() {
